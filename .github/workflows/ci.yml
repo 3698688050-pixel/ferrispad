@@ -46,11 +46,21 @@ jobs:
 
   fmt-clippy:
     name: fmt / clippy
-    runs-on: ubuntu-latest
+    # winit 需要 wayland/x11 系统库，Linux runner 上编不过，所以和 test 一样放 Windows
+    runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
+      - name: Cache cargo
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: ${{ runner.os }}-clippy-${{ hashFiles('**/Cargo.lock') }}
+          restore-keys: ${{ runner.os }}-clippy-
       - run: cargo fmt --all -- --check
       - run: cargo clippy --all-targets -- -D warnings
