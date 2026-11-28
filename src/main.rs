@@ -18,6 +18,19 @@ use ferrispad_core::{
 const APP_NAME: &str = "FerrisPad";
 const VERSION: &str = env!("CARGO_PKG_VERSION");
 
+/// 256x256 RGBA 原始像素，由 assets/ferrispad.ico 导出；用于任务栏/标题栏图标。
+/// 编译后的 exe 里已经通过 build.rs 嵌入了 .ico 资源，这里只补运行时的窗口图标。
+const ICON_RGBA: &[u8] = include_bytes!("../assets/icon_rgba.bin");
+const ICON_SIZE: u32 = 256;
+
+fn window_icon() -> egui::IconData {
+    egui::IconData {
+        rgba: ICON_RGBA.to_vec(),
+        width: ICON_SIZE,
+        height: ICON_SIZE,
+    }
+}
+
 fn main() -> eframe::Result {
     let prefs = Prefs::load();
     let native_options = eframe::NativeOptions {
@@ -27,7 +40,8 @@ fn main() -> eframe::Result {
                 prefs.win_w.clamp(480.0, 1400.0),
                 prefs.win_h.clamp(360.0, 900.0),
             ])
-            .with_min_inner_size([360.0, 240.0]),
+            .with_min_inner_size([360.0, 240.0])
+            .with_icon(window_icon()),
         renderer: eframe::Renderer::Glow,
         ..Default::default()
     };
