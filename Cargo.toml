@@ -1,0 +1,39 @@
+[package]
+name = "ferrispad"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+description = "A small, fast Notepad replacement for Windows — Rust + egui, with GBK/UTF-16 support"
+authors = ["3698688050-pixel"]
+license = "MIT"
+repository = "https://github.com/3698688050-pixel/ferrispad"
+readme = "README.md"
+
+[lib]
+name = "ferrispad_core"
+path = "src/lib.rs"
+
+[[bin]]
+name = "ferrispad"
+path = "src/main.rs"
+
+[dependencies]
+eframe = { version = "0.37", default-features = false, features = [
+    "default_fonts",
+    "system_fonts",
+    "clipboard",
+    "links",
+    "glow",
+] }
+egui = "0.37"
+encoding_rs = "0.8"
+rfd = "0.18"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+dirs = "7"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
+codegen-units = 1

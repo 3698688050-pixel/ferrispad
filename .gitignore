@@ -1,0 +1,5 @@
+/target
+/dist
+*.zip
+*.pdb
+.DS_Store
