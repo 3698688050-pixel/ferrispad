@@ -1,5 +1,7 @@
 # FerrisPad
 
+> 建于 2026-11-28 · 最后更新 2026-11-28
+
 一个用 Rust + [egui](https://github.com/emilk/egui) 写的 Windows 记事本替代品。单文件 exe，无运行时依赖。
 
 ## 为什么
